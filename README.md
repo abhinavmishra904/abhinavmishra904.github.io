@@ -1,5 +1,5 @@
 # Abhinav Mishra — Portfolio
-
+![CI](https://github.com/abhinavmishra904/abhinavmishra904.github.io/actions/workflows/ci.yml/badge.svg)
 Live: https://abhinavmishra904.github.io/
 
 Hand-written HTML, CSS, and vanilla JavaScript (no frameworks): semantic markup, a single shared stylesheet using cascade layers and design tokens, and a mobile-first layout built during my full stack learning plan.
