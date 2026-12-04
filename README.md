@@ -1,4 +1,5 @@
 # Abhinav Mishra — Portfolio
+![CI](https://github.com/abhinavmishra904/abhinavmishra904.github.io/actions/workflows/ci.yml/badge.svg)
 
 Live: https://abhinavmishra904.github.io/
 
