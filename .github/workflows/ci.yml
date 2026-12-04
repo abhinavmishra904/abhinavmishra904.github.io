@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: HTML, links and JavaScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate HTML
+        run: npx --yes html-validate@9.4.1 "*.html"
+
+      - name: Check internal links
+        run: npx --yes linkinator@6.1.2 . --recurse --skip "^(?!http://localhost)"
+
+      - name: Check JavaScript syntax
+        run: for f in js/*.js; do node --check "$f"; done
